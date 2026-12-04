@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #DBAE56;
+  --gold-dark: #c49a3a;
+  --black: #000000;
+  --white: #FFFFFF;
+  --light-grey: #F5F5F5;
+  --dark-grey: #1a1a1a;
+  --mid-grey: #666666;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #111111;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #DBAE56;
+  border-radius: 3px;
+}
+
+/* Gold button */
+.btn-gold {
+  background-color: #DBAE56;
+  color: #000000;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  border-radius: 3px;
+}
+.btn-gold:hover {
+  background-color: #c49a3a;
+  transform: translateY(-1px);
+}
+
+/* Outline button */
+.btn-outline {
+  border: 1.5px solid #000000;
+  color: #000000;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-radius: 3px;
+}
+.btn-outline:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Section label */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #DBAE56;
+}
+
+/* Card hover */
+.car-card {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.car-card:hover {
+  box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+}
+
+/* Nav link */
+.nav-link {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #111111;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #DBAE56;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #DBAE56;
+}
+
+/* Animate on scroll */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Gold divider line */
+.gold-line {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background-color: #DBAE56;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+/* Smooth infinite marquee strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}

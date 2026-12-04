@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #DBAE56;
+  --gold-dark: #c49a3a;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f5f5;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+

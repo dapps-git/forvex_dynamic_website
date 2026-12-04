@@ -1,0 +1,152 @@
+{
+  "cars": [
+    {
+      "id": 1,
+      "folder": "car1",
+      "name": "Audi Q3 35 TDI",
+      "brand": "Audi",
+      "model": "Q3",
+      "variant": "35 TDI",
+      "category": "SUV",
+      "transmission": "Automatic",
+      "colour": "Pearl White",
+      "fuel": "Diesel",
+      "year": 2016,
+      "kmsDriven": "60,000 km",
+      "registration": "Original Kerala",
+      "ownership": "1st",
+      "serviceHistory": "Available",
+      "accidentOrReplacement": "Nil",
+      "expectedPrice": "Rs. 19,50,000/-",
+      "priceNumeric": 1950000,
+      "seats": 5,
+      "badge": "1st Owner",
+      "images": [
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.30%20AM%20(1).jpeg",
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.30%20AM%20(2).jpeg",
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.30%20AM.jpeg",
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.31%20AM%20(1).jpeg",
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.31%20AM%20(2).jpeg",
+        "http://localhost:5000/uploads/cars/car1/WhatsApp%20Image%202026-11-30%20at%209.55.31%20AM.jpeg"
+      ]
+    },
+    {
+      "id": 2,
+      "folder": "car2",
+      "name": "Toyota Innova Crysta 2.8 Z",
+      "brand": "Toyota",
+      "model": "Innova Crysta",
+      "variant": "2.8 Z Automatic",
+      "category": "SUV",
+      "transmission": "Automatic",
+      "colour": "Bronze",
+      "fuel": "Diesel",
+      "year": 2018,
+      "kmsDriven": "1,62,000 km",
+      "registration": "CH",
+      "ownership": "1st",
+      "serviceHistory": "Available",
+      "accidentOrReplacement": "Nil",
+      "expectedPrice": "Rs. 16,49,000/- with NOC",
+      "priceNumeric": 1649000,
+      "seats": 7,
+      "badge": "With NOC",
+      "images": [
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.55%20AM.jpeg",
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.56%20AM.jpeg",
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.56%20AMd.jpeg",
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.56%20AMi.jpeg",
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.57%20AMdd.jpeg",
+        "http://localhost:5000/uploads/cars/car2/WhatsApp%20Image%202026-11-30%20at%209.55.57%20AMff.jpeg",
+        "http://localhost:5000/uploads/cars/car2/x.jpeg"
+      ]
+    },
+    {
+      "id": 3,
+      "folder": "car3",
+      "name": "BMW 320 D Luxury Line",
+      "brand": "BMW",
+      "model": "320 D",
+      "variant": "Luxury Line",
+      "category": "Luxury",
+      "transmission": "Automatic",
+      "colour": "Black",
+      "fuel": "Diesel",
+      "year": 2012,
+      "kmsDriven": "78,000 km",
+      "registration": "Kerala (PY Re-Registered)",
+      "ownership": "1st",
+      "serviceHistory": "Partially Available",
+      "accidentOrReplacement": "Nil",
+      "expectedPrice": "Rs. 13,50,000/-",
+      "priceNumeric": 1350000,
+      "seats": 5,
+      "badge": "Luxury Line",
+      "images": [
+        "http://localhost:5000/uploads/cars/car3/00_cover.jpg",
+        "http://localhost:5000/uploads/cars/car3/d.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.32%20AM.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.32%20AMf.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.33%20AMss.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.33%20AMvv.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.33%20d.jpeg",
+        "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.34%20AMbbb.jpeg"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "src": "http://localhost:5000/uploads/gallery/delivery-1.jpg",
+      "title": "Mr. Ramesh & Family",
+      "subtitle": "Valanchery, Malappuram"
+    },
+    {
+      "id": 2,
+      "src": "http://localhost:5000/uploads/gallery/delivery-2.jpg",
+      "title": "Maruti Suzuki Ritz VDI",
+      "subtitle": "Happy Customer – Valanchery, Malappuram"
+    },
+    {
+      "id": 3,
+      "src": "http://localhost:5000/uploads/gallery/delivery-3.jpg",
+      "title": "Cijo Jose Poolons",
+      "subtitle": "President, YINTUC Thrissur District"
+    },
+    {
+      "id": 4,
+      "src": "http://localhost:5000/uploads/gallery/delivery-4.jpg",
+      "title": "Toyota Innova Hycross VX Strong Hybrid",
+      "subtitle": "MH Registered – Delivered by Forvex Drives"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Cijo Jose Poolons",
+      "location": "President, YINTUC Thrissur District",
+      "vehicle": "MH Registered Toyota Innova Hycross VX Strong Hybrid",
+      "rating": 5,
+      "quote": "Purchased an MH Registered Toyota Innova Hycross VX Strong Hybrid from Forvex Drives. Smooth paperwork, transparent dealing and an immaculate vehicle.",
+      "createdAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Mr. Ramesh",
+      "location": "Valanchery, Malappuram",
+      "vehicle": "Maruti Suzuki Ritz VDI (2013)",
+      "rating": 5,
+      "quote": "I have purchased an Original Kerala registered 2013 Model Maruti Suzuki Ritz from Forvex Drives. It was a well maintained and neat vehicle. Very much happy with their service. I suggest Forvex Drives for trusted services and quality maintained vehicle.",
+      "createdAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Arjun Menon",
+      "location": "Kochi, Kerala",
+      "vehicle": "Audi Q3 35 TDI",
+      "rating": 5,
+      "quote": "The entire buying experience with Forvex Drives was transparent and effortless. The Audi Q3 was in immaculate condition with complete service records.",
+      "createdAt": "2026-12-04T00:00:00.000Z"
+    }
+  ]
+}
