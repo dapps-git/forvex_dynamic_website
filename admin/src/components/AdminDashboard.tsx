@@ -16,6 +16,7 @@ import {
   LogOut,
   Eye,
   EyeOff,
+  Pencil,
 } from "lucide-react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
@@ -46,6 +47,7 @@ interface CarItem {
   accidentOrReplacement: string;
   expectedPrice: string;
   seats: number;
+  badge?: string;
   images: string[];
 }
 
@@ -105,6 +107,8 @@ export default function AdminDashboard() {
     seats: "5",
     badge: "",
   });
+  const [editingCarId, setEditingCarId] = useState<string | number | null>(null);
+  const [existingCarImages, setExistingCarImages] = useState<string[]>([]);
   const [carFiles, setCarFiles] = useState<File[]>([]);
   const [carPreviews, setCarPreviews] = useState<string[]>([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -226,47 +230,107 @@ export default function AdminDashboard() {
     setToken("");
   };
 
+  const resetCarForm = () => {
+    setEditingCarId(null);
+    setExistingCarImages([]);
+    setCarForm({
+      brand: "",
+      model: "",
+      variant: "",
+      category: "SUV",
+      transmission: "Automatic",
+      colour: "",
+      fuel: "Diesel",
+      year: "2020",
+      kmsDriven: "",
+      registration: "",
+      ownership: "1st",
+      serviceHistory: "Available",
+      accidentOrReplacement: "Nil",
+      expectedPrice: "",
+      seats: "5",
+      badge: "",
+    });
+    carPreviews.forEach((url) => URL.revokeObjectURL(url));
+    setCarFiles([]);
+    setCarPreviews([]);
+  };
+
+  const startEditCar = (car: CarItem) => {
+    setEditingCarId(car.id);
+    setExistingCarImages(car.images || []);
+    setCarForm({
+      brand: car.brand || "",
+      model: car.model || "",
+      variant: car.variant || "",
+      category: car.category || "SUV",
+      transmission: car.transmission || "Automatic",
+      colour: car.colour || "",
+      fuel: car.fuel || "Diesel",
+      year: String(car.year || 2020),
+      kmsDriven: car.kmsDriven || "",
+      registration: car.registration || "",
+      ownership: car.ownership || "1st",
+      serviceHistory: car.serviceHistory || "Available",
+      accidentOrReplacement: car.accidentOrReplacement || "Nil",
+      expectedPrice: car.expectedPrice || "",
+      seats: String(car.seats || 5),
+      badge: car.badge || "",
+    });
+    carPreviews.forEach((url) => URL.revokeObjectURL(url));
+    setCarFiles([]);
+    setCarPreviews([]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const removeExistingCarImage = (idx: number) => {
+    setExistingCarImages((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const makeExistingCoverImage = (idx: number) => {
+    if (idx === 0) return;
+    setExistingCarImages((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(idx, 1);
+      return [item, ...copy];
+    });
+  };
+
   const handleAddCar = async (e: React.FormEvent) => {
     e.preventDefault();
     setCarSubmitting(true);
     try {
       const fd = new FormData();
       Object.entries(carForm).forEach(([k, v]) => fd.append(k, v));
+      if (editingCarId !== null) {
+        fd.append("existingImages", JSON.stringify(existingCarImages));
+      }
       carFiles.forEach((file) => fd.append("images", file));
 
-      const res = await fetch(`${API_BASE}/api/cars`, {
-        method: "POST",
+      const url =
+        editingCarId !== null
+          ? `${API_BASE}/api/cars/${editingCarId}`
+          : `${API_BASE}/api/cars`;
+      const method = editingCarId !== null ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
         headers: { Authorization: `Bearer ${token}` },
         body: fd,
       });
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error || "Failed to add car");
+        throw new Error(err.error || "Failed to save car");
       }
-      const created: CarItem = await res.json();
-      setCars((prev) => [created, ...prev]);
-      setCarForm({
-        brand: "",
-        model: "",
-        variant: "",
-        category: "SUV",
-        transmission: "Automatic",
-        colour: "",
-        fuel: "Diesel",
-        year: "2020",
-        kmsDriven: "",
-        registration: "",
-        ownership: "1st",
-        serviceHistory: "Available",
-        accidentOrReplacement: "Nil",
-        expectedPrice: "",
-        seats: "5",
-        badge: "",
-      });
-      carPreviews.forEach((url) => URL.revokeObjectURL(url));
-      setCarFiles([]);
-      setCarPreviews([]);
-      showToast("success", `${created.name} added to collection!`);
+      const saved: CarItem = await res.json();
+      if (editingCarId !== null) {
+        setCars((prev) => prev.map((c) => (c.id === editingCarId ? saved : c)));
+        showToast("success", `${saved.name} updated!`);
+      } else {
+        setCars((prev) => [saved, ...prev]);
+        showToast("success", `${saved.name} added to collection!`);
+      }
+      resetCarForm();
     } catch (err) {
       showToast(
         "error",
@@ -584,10 +648,30 @@ export default function AdminDashboard() {
         {activeTab === "cars" && (
           <div className="grid lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5 bg-white p-6 rounded-lg border border-gray-200 h-fit">
-              <h2 className="text-lg font-bold text-black mb-5 flex items-center gap-2">
-                <Plus size={18} className="text-[#DBAE56]" />
-                Add New Vehicle
-              </h2>
+              <div className="flex items-center justify-between mb-5">
+                <h2 className="text-lg font-bold text-black flex items-center gap-2">
+                  {editingCarId !== null ? (
+                    <>
+                      <Pencil size={18} className="text-[#DBAE56]" />
+                      Edit Vehicle
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={18} className="text-[#DBAE56]" />
+                      Add New Vehicle
+                    </>
+                  )}
+                </h2>
+                {editingCarId !== null && (
+                  <button
+                    type="button"
+                    onClick={resetCarForm}
+                    className="text-xs font-semibold text-gray-500 hover:text-black underline"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
 
               <form onSubmit={handleAddCar} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
@@ -847,6 +931,49 @@ export default function AdminDashboard() {
                       </label>
                     </div>
 
+                    {existingCarImages.length > 0 && (
+                      <div className="mt-4">
+                        <p className="text-[11px] font-semibold text-gray-500 mb-1.5 text-left">
+                          Existing Photos (First image is the website cover)
+                        </p>
+                        <div className="grid grid-cols-3 gap-2 text-left">
+                          {existingCarImages.map((src, idx) => (
+                            <div
+                              key={`${src}-${idx}`}
+                              className="relative group rounded overflow-hidden border border-gray-200 bg-gray-50"
+                            >
+                              <img
+                                src={resolveImg(src)}
+                                alt={`Existing ${idx + 1}`}
+                                className="w-full h-16 object-cover"
+                              />
+                              {idx === 0 ? (
+                                <span className="absolute top-1 left-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#DBAE56] text-black">
+                                  Cover
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => makeExistingCoverImage(idx)}
+                                  className="absolute bottom-1 left-1 text-[9px] font-semibold px-1.5 py-0.5 rounded bg-black/75 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                                >
+                                  Set Cover
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => removeExistingCarImage(idx)}
+                                aria-label="Remove existing photo"
+                                className="absolute top-1 right-1 w-5 h-5 rounded bg-black/75 text-white text-xs flex items-center justify-center hover:bg-red-600"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {carPreviews.length > 0 && (
                       <div className="mt-4 grid grid-cols-3 gap-2 text-left">
                         {carPreviews.map((src, idx) => (
@@ -892,7 +1019,11 @@ export default function AdminDashboard() {
                   disabled={carSubmitting}
                   className="w-full py-3 rounded-md text-sm font-semibold bg-[#DBAE56] text-black hover:bg-[#c49a3a] transition-colors disabled:opacity-60"
                 >
-                  {carSubmitting ? "Uploading..." : "Add Vehicle"}
+                  {carSubmitting
+                    ? "Saving..."
+                    : editingCarId !== null
+                    ? "Save Changes"
+                    : "Add Vehicle"}
                 </button>
               </form>
             </div>
@@ -937,13 +1068,24 @@ export default function AdminDashboard() {
                         </p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => handleDeleteCar(car.id)}
-                      aria-label="Delete vehicle"
-                      className="p-2 text-gray-400 hover:text-red-600 transition-colors"
-                    >
-                      <Trash2 size={17} />
-                    </button>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      <button
+                        onClick={() => startEditCar(car)}
+                        aria-label="Edit vehicle"
+                        title="Edit vehicle"
+                        className="p-2 text-gray-400 hover:text-[#DBAE56] transition-colors"
+                      >
+                        <Pencil size={16} />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteCar(car.id)}
+                        aria-label="Delete vehicle"
+                        title="Delete vehicle"
+                        className="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    </div>
                   </div>
                 ))
               )}

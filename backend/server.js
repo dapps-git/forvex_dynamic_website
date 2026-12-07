@@ -205,6 +205,66 @@ app.post("/api/cars", requireAdmin, upload.array("images", 20), async (req, res)
   }
 });
 
+app.put("/api/cars/:id", requireAdmin, upload.array("images", 20), async (req, res) => {
+  try {
+    const existing = await Car.findById(req.params.id);
+    if (!existing) return res.status(404).json({ error: "Car not found." });
+
+    const files = req.files || [];
+    const uploadedResults = await Promise.all(
+      files.map((file) => uploadBufferAsWebp(file.buffer, "forvex-drives/cars"))
+    );
+    const newImages = uploadedResults.map((r) => r.secure_url);
+
+    let keptImages = existing.images || [];
+    if (req.body.existingImages !== undefined) {
+      try {
+        const parsed = JSON.parse(req.body.existingImages);
+        if (Array.isArray(parsed)) keptImages = parsed;
+      } catch {
+        // Keep existing images if JSON parse fails
+      }
+    }
+
+    const brand = (req.body.brand ?? existing.brand).trim();
+    const model = (req.body.model ?? existing.model).trim();
+    const variant = (req.body.variant ?? existing.variant).trim();
+
+    if (!brand || !model) {
+      return res.status(400).json({ error: "Brand and Model are required." });
+    }
+
+    const expectedPrice = req.body.expectedPrice ?? existing.expectedPrice;
+
+    existing.name = `${brand} ${model}${variant ? ` ${variant}` : ""}`.trim();
+    existing.brand = brand;
+    existing.model = model;
+    existing.variant = variant;
+    existing.category = req.body.category ?? existing.category;
+    existing.transmission = req.body.transmission ?? existing.transmission;
+    existing.colour = req.body.colour ?? existing.colour;
+    existing.fuel = req.body.fuel ?? existing.fuel;
+    existing.year = Number(req.body.year) || existing.year;
+    existing.kmsDriven = req.body.kmsDriven ?? existing.kmsDriven;
+    existing.registration = req.body.registration ?? existing.registration;
+    existing.ownership = req.body.ownership ?? existing.ownership;
+    existing.serviceHistory = req.body.serviceHistory ?? existing.serviceHistory;
+    existing.accidentOrReplacement =
+      req.body.accidentOrReplacement ?? existing.accidentOrReplacement;
+    existing.expectedPrice = expectedPrice;
+    existing.priceNumeric =
+      Number(String(expectedPrice || "").replace(/[^0-9]/g, "")) || 0;
+    existing.seats = Number(req.body.seats) || existing.seats;
+    existing.badge = req.body.badge ?? existing.badge;
+    existing.images = [...keptImages, ...newImages];
+
+    await existing.save();
+    res.json(existing);
+  } catch (err) {
+    res.status(500).json({ error: err.message || "Failed to update car." });
+  }
+});
+
 app.delete("/api/cars/:id", requireAdmin, async (req, res) => {
   try {
     const deleted = await Car.findByIdAndDelete(req.params.id);
