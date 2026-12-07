@@ -59,7 +59,7 @@ export default function ContactSection() {
       formData.message ? `Message: ${formData.message}` : "",
     ].filter(Boolean);
 
-    const whatsappUrl = `https://wa.me/918089816409?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/919048444981?text=${encodeURIComponent(
       lines.join("\n")
     )}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");

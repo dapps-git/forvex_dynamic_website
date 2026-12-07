@@ -104,6 +104,14 @@ interface CarsSectionProps {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
+function resolveImg(url: string) {
+  if (!url) return "";
+  if (API_BASE && url.startsWith("http://localhost:5000")) {
+    return url.replace("http://localhost:5000", API_BASE);
+  }
+  return url;
+}
+
 export default function CarsSection({
   cars: initialCars,
   previewLimit,
@@ -125,7 +133,12 @@ export default function CarsSection({
       .then((res) => (res.ok ? res.json() : []))
       .then((remoteCars: Car[]) => {
         if (Array.isArray(remoteCars) && remoteCars.length > 0) {
-          setCars(remoteCars);
+          setCars(
+            remoteCars.map((c) => ({
+              ...c,
+              images: (c.images || []).map(resolveImg),
+            }))
+          );
         }
       })
       .catch(() => {

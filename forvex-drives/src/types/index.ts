@@ -1,6 +1,6 @@
 export interface Car {
   id: number;
-  folder: "car1" | "car2" | "car3";
+  folder: "car1" | "car2" | "car3" | "car4";
   name: string;
   brand: string;
   model: string;

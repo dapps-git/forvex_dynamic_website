@@ -7,7 +7,7 @@ export default function FloatingContact() {
     <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
       {/* WhatsApp */}
       <a
-        href="https://wa.me/918089816409"
+        href="https://wa.me/919048444981"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -28,9 +28,9 @@ export default function FloatingContact() {
 
       {/* Phone */}
       <a
-        href="tel:+918089816409"
-        aria-label="Call +91 80898 16409"
-        title="Call +91 80898 16409"
+        href="tel:+919048444981"
+        aria-label="Call +91 9048 444 981"
+        title="Call +91 9048 444 981"
         className="w-12 h-12 flex items-center justify-center bg-[#DBAE56] text-black shadow-lg hover:scale-105 transition-transform"
         style={{ borderRadius: "50%" }}
       >

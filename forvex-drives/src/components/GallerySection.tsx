@@ -58,6 +58,14 @@ const defaultTestimonials = [
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
+function resolveImg(url: string) {
+  if (!url) return "";
+  if (API_BASE && url.startsWith("http://localhost:5000")) {
+    return url.replace("http://localhost:5000", API_BASE);
+  }
+  return url;
+}
+
 interface GallerySectionProps {
   previewLimit?: number;
 }
@@ -73,7 +81,9 @@ export default function GallerySection({ previewLimit }: GallerySectionProps) {
       .then((res) => (res.ok ? res.json() : []))
       .then((remote: typeof defaultDeliveries) => {
         if (Array.isArray(remote) && remote.length > 0) {
-          setDeliveries(remote);
+          setDeliveries(
+            remote.map((item) => ({ ...item, src: resolveImg(item.src) }))
+          );
         }
       })
       .catch(() => {});

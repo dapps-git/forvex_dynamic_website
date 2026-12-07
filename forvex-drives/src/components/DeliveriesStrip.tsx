@@ -1,8 +1,19 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 
-const deliveryImages = [
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+
+function resolveImg(url: string) {
+  if (!url) return "";
+  if (API_BASE && url.startsWith("http://localhost:5000")) {
+    return url.replace("http://localhost:5000", API_BASE);
+  }
+  return url;
+}
+
+const defaultDeliveryImages = [
   {
     src: "/images/deliveries/delivery-1.jpg",
     alt: "Happy customer – Mr. Ramesh & Family",
@@ -22,7 +33,26 @@ const deliveryImages = [
 ];
 
 export default function DeliveriesStrip() {
-  // Repeat 4x so the horizontal train is wider than any viewport and loops seamlessly at -50%
+  const [deliveryImages, setDeliveryImages] = useState(defaultDeliveryImages);
+
+  useEffect(() => {
+    if (!API_BASE) return;
+    fetch(`${API_BASE}/api/gallery`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((remote: { src: string; title?: string }[]) => {
+        if (Array.isArray(remote) && remote.length > 0) {
+          setDeliveryImages(
+            remote.map((item) => ({
+              src: resolveImg(item.src),
+              alt: item.title || "Happy Delivery",
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Repeat so the horizontal train is wider than any viewport and loops seamlessly at -50%
   const items = [
     ...deliveryImages,
     ...deliveryImages,

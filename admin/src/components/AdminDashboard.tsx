@@ -20,6 +20,14 @@ import {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
+function resolveImg(url: string) {
+  if (!url) return "";
+  if (API_BASE && url.startsWith("http://localhost:5000")) {
+    return url.replace("http://localhost:5000", API_BASE);
+  }
+  return url;
+}
+
 interface CarItem {
   id: string | number;
   name: string;
@@ -98,7 +106,40 @@ export default function AdminDashboard() {
     badge: "",
   });
   const [carFiles, setCarFiles] = useState<File[]>([]);
+  const [carPreviews, setCarPreviews] = useState<string[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
   const [carSubmitting, setCarSubmitting] = useState(false);
+
+  const appendCarFiles = (incoming: FileList | File[] | null) => {
+    if (!incoming) return;
+    const valid = Array.from(incoming).filter((f) =>
+      f.type.startsWith("image/")
+    );
+    if (valid.length === 0) return;
+    const newUrls = valid.map((f) => URL.createObjectURL(f));
+    setCarFiles((prev) => [...prev, ...valid]);
+    setCarPreviews((prev) => [...prev, ...newUrls]);
+  };
+
+  const removeCarFile = (idx: number) => {
+    URL.revokeObjectURL(carPreviews[idx]);
+    setCarFiles((prev) => prev.filter((_, i) => i !== idx));
+    setCarPreviews((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const makeCoverFile = (idx: number) => {
+    if (idx === 0) return;
+    setCarFiles((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(idx, 1);
+      return [item, ...copy];
+    });
+    setCarPreviews((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(idx, 1);
+      return [item, ...copy];
+    });
+  };
 
   // Gallery form state
   const [galleryTitle, setGalleryTitle] = useState("");
@@ -222,7 +263,9 @@ export default function AdminDashboard() {
         seats: "5",
         badge: "",
       });
+      carPreviews.forEach((url) => URL.revokeObjectURL(url));
       setCarFiles([]);
+      setCarPreviews([]);
       showToast("success", `${created.name} added to collection!`);
     } catch (err) {
       showToast(
@@ -752,25 +795,96 @@ export default function AdminDashboard() {
 
                 <div>
                   <label className={labelClass}>
-                    Car Photos (Select multiple; first is cover)
+                    Car Photos (Add one by one or drag &amp; drop multiple)
                   </label>
-                  <label className="flex items-center justify-center gap-2 border-2 border-dashed border-gray-200 rounded-md p-4 cursor-pointer hover:border-[#DBAE56] transition-colors text-xs text-gray-500">
-                    <Upload size={16} className="text-[#DBAE56]" />
-                    <span>
-                      {carFiles.length > 0
-                        ? `${carFiles.length} image(s) selected`
-                        : "Choose vehicle images"}
-                    </span>
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) =>
-                        setCarFiles(Array.from(e.target.files || []))
-                      }
-                    />
-                  </label>
+
+                  {/* Both systems: Drag & drop / multi-select AND one-by-one "+ Add Photo" */}
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDragging(true);
+                    }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDragging(false);
+                      appendCarFiles(e.dataTransfer.files);
+                    }}
+                    className={`border-2 border-dashed rounded p-4 transition-colors text-center ${
+                      isDragging
+                        ? "border-[#DBAE56] bg-[#DBAE56]/5"
+                        : "border-gray-200 hover:border-[#DBAE56]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-black text-white text-xs font-semibold cursor-pointer hover:bg-gray-800 transition-colors">
+                        <Plus size={14} className="text-[#DBAE56]" />
+                        Add Photo (1 by 1)
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            appendCarFiles(e.target.files);
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-gray-200 bg-white text-gray-700 text-xs font-medium cursor-pointer hover:border-[#DBAE56] transition-colors">
+                        <Upload size={14} className="text-[#DBAE56]" />
+                        Select Multiple / Drop Here
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            appendCarFiles(e.target.files);
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+                    </div>
+
+                    {carPreviews.length > 0 && (
+                      <div className="mt-4 grid grid-cols-3 gap-2 text-left">
+                        {carPreviews.map((src, idx) => (
+                          <div
+                            key={`${src}-${idx}`}
+                            className="relative group rounded overflow-hidden border border-gray-200 bg-gray-50"
+                          >
+                            <img
+                              src={src}
+                              alt={`Preview ${idx + 1}`}
+                              className="w-full h-16 object-cover"
+                            />
+                            {idx === 0 ? (
+                              <span className="absolute top-1 left-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#DBAE56] text-black">
+                                Cover
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => makeCoverFile(idx)}
+                                className="absolute bottom-1 left-1 text-[9px] font-semibold px-1.5 py-0.5 rounded bg-black/75 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                Set Cover
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => removeCarFile(idx)}
+                              aria-label="Remove photo"
+                              className="absolute top-1 right-1 w-5 h-5 rounded bg-black/75 text-white text-xs flex items-center justify-center hover:bg-red-600"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <button
@@ -801,7 +915,7 @@ export default function AdminDashboard() {
                     <div className="flex items-center gap-4 min-w-0">
                       {car.images[0] ? (
                         <img
-                          src={car.images[0]}
+                          src={resolveImg(car.images[0])}
                           alt={car.name}
                           className="w-24 h-16 object-cover rounded-md flex-shrink-0"
                         />
@@ -909,7 +1023,7 @@ export default function AdminDashboard() {
                       className="bg-white rounded-lg border border-gray-200 overflow-hidden"
                     >
                       <img
-                        src={item.src}
+                        src={resolveImg(item.src)}
                         alt={item.title}
                         className="w-full h-44 object-cover"
                       />

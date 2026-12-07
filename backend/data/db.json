@@ -92,6 +92,34 @@
         "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.33%20d.jpeg",
         "http://localhost:5000/uploads/cars/car3/WhatsApp%20Image%202026-11-30%20at%209.56.34%20AMbbb.jpeg"
       ]
+    },
+    {
+      "id": 4,
+      "folder": "car4",
+      "name": "Toyota Innova Hycross VX Strong Hybrid",
+      "brand": "Toyota",
+      "model": "Innova Hycross",
+      "variant": "VX Strong Hybrid",
+      "category": "SUV",
+      "transmission": "Automatic",
+      "colour": "White",
+      "fuel": "Hybrid",
+      "year": 2024,
+      "kmsDriven": "47,000 km",
+      "registration": "MH",
+      "ownership": "1st",
+      "serviceHistory": "Available",
+      "accidentOrReplacement": "Nil",
+      "expectedPrice": "Rs. 23.99 Lakhs With NOC",
+      "priceNumeric": 2399000,
+      "seats": 7,
+      "badge": "With NOC",
+      "images": [
+        "https://tweaki.pw/forvex/uploads/cars/car4/01_front.jpg",
+        "https://tweaki.pw/forvex/uploads/cars/car4/02_rear.jpg",
+        "https://tweaki.pw/forvex/uploads/cars/car4/03_interior.jpg",
+        "https://tweaki.pw/forvex/uploads/cars/car4/04_dashboard.jpg"
+      ]
     }
   ],
   "gallery": [

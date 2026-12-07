@@ -111,22 +111,22 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://wa.me/918089816409"
+                  href="https://wa.me/919048444981"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 text-sm text-gray-400 hover:text-[#DBAE56] transition-colors"
                 >
                   <MessageCircle size={15} className="mt-0.5 flex-shrink-0 text-[#DBAE56]" />
-                  <span>+91 80898 16409 (WhatsApp)</span>
+                  <span>+91 9048 444 981 (WhatsApp)</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+918089816409"
+                  href="tel:+919048444981"
                   className="flex items-start gap-3 text-sm text-gray-400 hover:text-[#DBAE56] transition-colors"
                 >
                   <Phone size={15} className="mt-0.5 flex-shrink-0 text-[#DBAE56]" />
-                  <span>+91 80898 16409</span>
+                  <span>+91 9048 444 981</span>
                 </a>
               </li>
               <li>
