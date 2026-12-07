@@ -128,9 +128,9 @@ export default function HeroSection() {
             className="text-[1.95rem] leading-[1.12] text-[#111111] mb-2.5"
             style={{ fontWeight: 600 }}
           >
-            Your <span style={{ color: "#DBAE56" }}>Dream</span>
+            Your Dream
             <br />
-            Starts Here
+            Starts <span style={{ color: "#DBAE56" }}>Here..</span>
           </h1>
           <p className="text-gray-600 text-[13px] leading-relaxed mb-4 max-w-[290px]">
             Handpicked pre-owned luxury, SUV and executive cars inspected for
