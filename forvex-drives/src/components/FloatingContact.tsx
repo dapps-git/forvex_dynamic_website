@@ -4,7 +4,7 @@ import { Phone } from "lucide-react";
 
 export default function FloatingContact() {
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col gap-2.5">
       {/* WhatsApp */}
       <a
         href="https://wa.me/919048444981"
@@ -12,7 +12,7 @@ export default function FloatingContact() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="w-12 h-12 flex items-center justify-center bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
+        className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
         style={{ borderRadius: "50%" }}
       >
         <svg
@@ -31,7 +31,7 @@ export default function FloatingContact() {
         href="tel:+919048444981"
         aria-label="Call +91 9048 444 981"
         title="Call +91 9048 444 981"
-        className="w-12 h-12 flex items-center justify-center bg-[#DBAE56] text-black shadow-lg hover:scale-105 transition-transform"
+        className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-[#DBAE56] text-black shadow-lg hover:scale-105 transition-transform"
         style={{ borderRadius: "50%" }}
       >
         <Phone size={20} />

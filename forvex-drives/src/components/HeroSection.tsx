@@ -120,19 +120,19 @@ export default function HeroSection() {
         />
 
         {/* Text */}
-        <div className="relative z-20 px-6 pt-24 pb-3">
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-gray-800 mb-3">
+        <div className="relative z-20 px-5 pt-20 pb-2">
+          <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-gray-800 mb-2">
             PREMIUM PRE-OWNED CARS • FORVEX DRIVES
           </p>
           <h1
-            className="text-[2.25rem] leading-[1.12] text-[#111111] mb-3"
+            className="text-[1.95rem] leading-[1.12] text-[#111111] mb-2.5"
             style={{ fontWeight: 600 }}
           >
             Drive Your
             <br />
             Next <span style={{ color: "#DBAE56" }}>Journey</span>
           </h1>
-          <p className="text-gray-600 text-sm leading-relaxed mb-5 max-w-[290px]">
+          <p className="text-gray-600 text-[13px] leading-relaxed mb-4 max-w-[290px]">
             Handpicked pre-owned luxury, SUV and executive cars inspected for
             quality and performance.
           </p>
