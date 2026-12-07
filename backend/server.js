@@ -26,6 +26,16 @@ if (!JWT_SECRET) {
 
 app.use(cors());
 app.use(express.json());
+
+// Support cPanel Passenger subpath deployments (e.g. https://tweaki.pw/forvex)
+const BASE_PATH = (process.env.BASE_PATH || "/forvex").replace(/\/+$/, "");
+app.use((req, _res, next) => {
+  if (BASE_PATH && req.url.startsWith(BASE_PATH)) {
+    req.url = req.url.slice(BASE_PATH.length) || "/";
+  }
+  next();
+});
+
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Multer memory storage so images are converted to WebP & uploaded to Cloudinary
@@ -90,7 +100,15 @@ async function seedDatabase() {
   }
 }
 
-/* ── Health ─────────────────────────────────────────── */
+/* ── Root & Health ──────────────────────────────────── */
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: "forvex-drives-backend",
+    db: mongoose.connection.readyState === 1 ? "connected" : "connecting",
+  });
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: mongoose.connection.readyState === 1,
