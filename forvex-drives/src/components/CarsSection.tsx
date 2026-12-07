@@ -106,8 +106,11 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 function resolveImg(url: string) {
   if (!url) return "";
+  if (url.startsWith("http://localhost:5000/uploads/cars/")) {
+    return url.replace("http://localhost:5000/uploads/cars/", "/images/");
+  }
   if (url.startsWith("http://localhost:5000/uploads/")) {
-    return url.replace("http://localhost:5000/uploads", "/images");
+    return url.replace("http://localhost:5000/uploads/", "/images/");
   }
   return url;
 }
