@@ -14,8 +14,8 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <CarsSection cars={cars} previewLimit={4} />
-        <GallerySection previewLimit={4} />
+        <CarsSection cars={cars} previewLimit={6} />
+        <GallerySection previewLimit={8} />
         <ContactSection />
       </main>
       <Footer />
